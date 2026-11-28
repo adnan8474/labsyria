@@ -1,0 +1,11 @@
+{
+  "product": "Catenix",
+  "channel": "lab-kejah",
+  "version": "1.0.32",
+  "url": "https://labsyriaportal.blob.core.windows.net/releases/CatenixSetup-1.0.32.exe?spr=https&sv=2026-02-06&si=appliance-read&sr=b&sig=1RxuB0WrkLMzrw1fijM9%2FMWR470cCo2pBaiXtj2rsIU%3D",
+  "sha256": "a224e1976b30a795c4a31c5230c9105f4f80af23ddf6476dc56b45c9cf45931a",
+  "size": 94330513,
+  "released_at": "2026-11-28T16:20:58Z",
+  "notes": "Quick registration, running patient numbers, father name, no browser autofill",
+  "sig": "I2u8HJIV3raMcHyVeFRi4WMVL6Y0bAzu2AfJ9yI4cg5NUJ5jjhco9QUj4/kRKEeXH8jUEXXsJQLs9cgqYfjQAA=="
+}
