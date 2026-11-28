@@ -14,6 +14,20 @@
     "x": "1GBlQeBwB1GI3uOQaSPxRaIQCAncLVF0HSOoMvJk3f8",
     "y": "OdBnMpQJneaiSpT7hrHdZjnYyMcyM7KvYJP4nXwS6XY"
    }
+  },
+  {
+   "id": "lab-pcjfx24g",
+   "name": "المخبر المركزي للتحاليل الوراثية والـ PCR",
+   "name_en": "Central Genetics and PCR Laboratory",
+   "phone": "+963953268435",
+   "address": "دارة عزّة - جامع الشيخ محمد - مقابل فرن الإحسان سابقاً",
+   "color": "",
+   "key": {
+    "kty": "EC",
+    "crv": "P-256",
+    "x": "PCjFx24g-SPkHSsLcT8_yxWyM2feyNbQ22HvAog5UmQ",
+    "y": "4Nv-tZBlDBd5cYfGUet3GYxPqkkrBeJbLkBNnPvqWEE"
+   }
   }
  ]
 }
