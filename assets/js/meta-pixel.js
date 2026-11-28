@@ -12,7 +12,8 @@
    report their own milestone (the careers form sends "JobApplication").
    No form content, name, phone or email is ever passed to Meta. */
 (function () {
-  var PIXEL = '1881264822202364';
+  /* old pixel (personal ad account) + LabSyria portfolio dataset (28 Nov 2026) */
+  var PIXELS = ['1881264822202364', '1124939730442518'];
   var KEY = 'ls_ads_consent';
   var queue = [];
   window.lsTrack = function (name) { queue.push(name); if (window.fbq) flush(); };
@@ -36,7 +37,7 @@
     var s = document.createElement('script');
     s.async = true; s.src = 'https://connect.facebook.net/en_US/fbevents.js';
     document.head.appendChild(s);
-    window.fbq('init', PIXEL);
+    PIXELS.forEach(function (id) { window.fbq('init', id); });
     window.fbq('track', 'PageView');
     if (/^\/lims(\/|$)/.test(location.pathname)) window.fbq('track', 'ViewContent', { content_name: 'LIS' });
     document.addEventListener('click', function (e) {
