@@ -1,11 +1,11 @@
 {
   "product": "Catenix",
   "channel": "lab-kejah",
-  "version": "1.0.32",
-  "url": "https://labsyriaportal.blob.core.windows.net/releases/CatenixSetup-1.0.32.exe?spr=https&sv=2026-02-06&si=appliance-read&sr=b&sig=1RxuB0WrkLMzrw1fijM9%2FMWR470cCo2pBaiXtj2rsIU%3D",
-  "sha256": "a224e1976b30a795c4a31c5230c9105f4f80af23ddf6476dc56b45c9cf45931a",
-  "size": 94330513,
-  "released_at": "2026-11-28T16:20:58Z",
-  "notes": "Quick registration, running patient numbers, father name, no browser autofill",
-  "sig": "I2u8HJIV3raMcHyVeFRi4WMVL6Y0bAzu2AfJ9yI4cg5NUJ5jjhco9QUj4/kRKEeXH8jUEXXsJQLs9cgqYfjQAA=="
+  "version": "1.0.33",
+  "url": "https://labsyriaportal.blob.core.windows.net/releases/CatenixSetup-1.0.33.exe?spr=https&sv=2026-02-06&si=appliance-read&sr=b&sig=b8Z%2B2mVdbxh93VRVPt%2B02YClDHvuQ00zI1a0AqFqYr4%3D",
+  "sha256": "cddee0371685c26efa7204e2072e081520a29c65593edfc6b6a53fcb2815669d",
+  "size": 94346657,
+  "released_at": "2026-11-29T08:21:39Z",
+  "notes": "Reception screen (1.0.33)",
+  "sig": "b6jWnqy71ZPvPb37b0dkvz3KE0qEdw4MUdZgY38ynLWnlliUT16zbLqHH3ogruy2v+075uu/xdeCtLpW2tyqCA=="
 }
