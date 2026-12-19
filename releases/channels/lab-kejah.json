@@ -1,11 +1,11 @@
 {
   "product": "Catenix",
   "channel": "lab-kejah",
-  "version": "1.0.37",
-  "url": "https://labsyriaportal.blob.core.windows.net/releases/CatenixSetup-1.0.37.exe?spr=https&sv=2026-02-06&si=appliance-read&sr=b&sig=nmm3YI82eOeiose8saLM3lSsdlHAa5qA7KiNCo7zgqg%3D",
-  "sha256": "1e50b8f6bb8d00a13f3f1c87a7f0969aae28295aac06380346b95c1a8fd09839",
-  "size": 149176302,
-  "released_at": "2026-12-16T22:26:45Z",
-  "notes": "\n- تحاليل الـ PCR: لوحة الآبار كاملة بألوان النتيجة، ونتيجة واضحة لكل مريض (تمّ الكشف، لم يتمّ الكشف، غير صالحة) مع الحمل الفيروسي ولوغاريتمه، وفق قاعدة يضعها المخبر لكل كيت من نشرته.\n- الضابط الداخلي لا يُطبع تحليلاً في التقرير، بل يحكم على صلاحية كل بئر، ومنحنى المعايرة يُعرض ويُقبل أو يُرفض حسب حدود المخبر.\n- قيمة Cq تُعرض بمنزلتين عشريتين، ونتيجة «تمّ الكشف» تُعامل كنتيجة خارج الطبيعي في التقرير والمتابعة.\n- حساب MCV و MCH و MCHC آلياً من الخضاب وعدد الكريات الحمر والهيماتوكريت.\n- البوابة 1.3.1: ترسل منحنى المعايرة ومعلومات التشغيلة مع نتائج الـ PCR.\n- تحليل البول: حقل جديد اختياري لطريقة جمع العينة (منتصف التبول، كيس جمع البول للأطفال، قسطرة بولية).\n- تحليل السائل المنوي: قراءتا الساعة والساعات الثلاث صارتا «الحركة التقدمية (بطيئة أو سريعة)».\n\n- PCR: a full plate map coloured by outcome, and a clear call per patient (Detected, Not detected, Invalid) with viral load and log10, from a rule each lab sets from its kit insert.\n- The internal control is never printed as a test; it decides each well's validity. The standard curve is shown and judged against the lab's own limits.\n- Cq shown to 2 decimals; a Detected call counts as flagged on the report and in follow-up.\n- MCV, MCH and MCHC calculated from Hb, RBC and Hct.\n- Gateway 1.3.1: sends the standard curve and run information with PCR results.\n- Urinalysis: a new optional collection-method field (midstream, paediatric bag, urinary catheter).\n- Semen analysis: the 1 h and 3 h readings are now named progressive motility (slow or fast).",
-  "sig": "R6wQdzj3PTv2UY2w5AaJy0lKOniQ4nmXuJDgSRD6iYvxIGe06n0uTpQvUscvWFnVY4zZjEOFdbw+C3v3GeUVBA=="
+  "version": "1.0.38",
+  "url": "https://labsyriaportal.blob.core.windows.net/releases/CatenixSetup-1.0.38.exe?spr=https&sv=2026-02-06&si=appliance-read&sr=b&sig=GvYV8fRJfxPDVMFHCldAEymELmsMgp8hafn28GDhsMM%3D",
+  "sha256": "5a9876acead22abde07708a445d3763276e6fcb70c8f4a1e7ca76983e3d0035d",
+  "size": 149213789,
+  "released_at": "2026-12-19T10:27:08Z",
+  "notes": "",
+  "sig": "GpmeGAXya1fva/VQqpCpDXus8IjSn5dSZC4Mm8XbpL0Rqcathr7AHFs3BvMRssuJWJoiyXLJFqLJU0RYFnjVCw=="
 }
