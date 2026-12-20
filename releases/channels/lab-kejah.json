@@ -1,11 +1,11 @@
 {
   "product": "Catenix",
   "channel": "lab-kejah",
-  "version": "1.0.38",
-  "url": "https://labsyriaportal.blob.core.windows.net/releases/CatenixSetup-1.0.38.exe?spr=https&sv=2026-02-06&si=appliance-read&sr=b&sig=GvYV8fRJfxPDVMFHCldAEymELmsMgp8hafn28GDhsMM%3D",
-  "sha256": "5a9876acead22abde07708a445d3763276e6fcb70c8f4a1e7ca76983e3d0035d",
-  "size": 149213789,
-  "released_at": "2026-12-19T10:27:08Z",
+  "version": "1.0.39",
+  "url": "https://labsyriaportal.blob.core.windows.net/releases/CatenixSetup-1.0.39.exe?spr=https&sv=2026-02-06&si=appliance-read&sr=b&sig=JTSGy%2Ba8LsD2CSCYwwgdx9DRqthrOtGNs%2FTMFNK%2F%2FzE%3D",
+  "sha256": "eb6c4f81c92b596b8eaf47628c011005f83959223fa46ade7d0751c21122a494",
+  "size": 149353250,
+  "released_at": "2026-12-20T08:45:20Z",
   "notes": "",
-  "sig": "GpmeGAXya1fva/VQqpCpDXus8IjSn5dSZC4Mm8XbpL0Rqcathr7AHFs3BvMRssuJWJoiyXLJFqLJU0RYFnjVCw=="
+  "sig": "AP/mrH8ME1kapSlZBz/sCI8wVgYUYmB5dp1xpm80D10vOWIogwrLhg1t+xJDHEv3K8MvCrYQAv+QPpksemZ0AQ=="
 }
