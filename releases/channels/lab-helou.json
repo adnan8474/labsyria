@@ -1,0 +1,11 @@
+{
+  "product": "Catenix",
+  "channel": "lab-helou",
+  "version": "1.0.41",
+  "url": "https://labsyriaportal.blob.core.windows.net/releases/CatenixSetup-1.0.41.exe?spr=https&sv=2026-02-06&si=appliance-read&sr=b&sig=oQJy8tBxLfSj3fbl%2Bflckab7KMNc1NhS5xc0R53uUlo%3D",
+  "sha256": "4d3327e7110c0330935fbcb57f1718207cbe737743e83ed9d6b68fe2d02943c5",
+  "size": 149564955,
+  "released_at": "2026-12-20T12:11:38Z",
+  "notes": "",
+  "sig": "pfSPT2YurUCgioYTW9YmogxF7YvRgireO4w6U5zk3Zfj+nDr7P95m9zRGVdwbCVNra7m8PMXIrVrUQsRJorzCQ=="
+}
