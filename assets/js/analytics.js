@@ -31,13 +31,29 @@
 
   var sent = false;
 
+  /* Where this page view came from: a campaign tag, another site's host name, 'direct',
+     or 'same site' when the visitor came from one of our own pages. Nothing is stored on
+     the device, so the first source cannot be followed past the landing page, and
+     'same site' says so instead of guessing. */
+  function cameFrom() {
+    try {
+      var tag = /[?&]utm_source=([^&#]*)/.exec(location.search);
+      if (tag && tag[1]) { return decodeURIComponent(tag[1].replace(/\+/g, ' ')).slice(0, 80); }
+      var host = /^[a-z-]+:\/\/([^\/:?#]+)/i.exec(document.referrer || '');
+      if (!host) { return 'direct'; }
+      host = host[1].toLowerCase().replace(/^www\./, '');
+      for (var i = 0; i < HOSTS.length; i++) { if (HOSTS[i].replace(/^www\./, '') === host) { return 'same site'; } }
+      return host.slice(0, 80);
+    } catch (e) { return 'unknown'; }
+  }
+
   /* Lead events. Called by the site's forms after a submission succeeds, so
      leads can be counted next to traffic. Carries the lead kind, page and ad
      source only: never a name, phone number or anything typed into the form.
      Sent through the SDK when it loaded, otherwise straight to ingestion. */
   window.lsLead = function (kind) {
     try {
-      var props = { kind: String(kind || 'other').slice(0, 40), page: location.pathname || '/' };
+      var props = { kind: String(kind || 'other').slice(0, 40), page: location.pathname || '/', from: cameFrom() };
       try {
         var utm = new URLSearchParams(location.search).get('utm_source');
         if (utm) { props.utm_source = utm.slice(0, 80); }
@@ -72,6 +88,7 @@
   function track(name, props) {
     try {
       props.page = location.pathname || '/';
+      props.from = cameFrom();
       fetch(INGEST + '/v2/track', {
         method: 'POST',
         body: JSON.stringify({
