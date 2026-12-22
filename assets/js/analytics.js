@@ -62,6 +62,74 @@
     } catch (e) { /* analytics must never break the page */ }
   };
 
+  /* Two small signals beyond the page view, both without cookies.
+     Tap: a visitor used a link that leads to us or to the app. Only the kind of link and
+     the page it was on are sent, never the link itself, because a WhatsApp or email link
+     can carry a number, an address or a typed message.
+     Read: the page was on screen for 15 seconds and the visitor got halfway down it.
+     Each is sent at most once per page load, straight to ingestion with keepalive so it
+     survives the page being left. */
+  function track(name, props) {
+    try {
+      props.page = location.pathname || '/';
+      fetch(INGEST + '/v2/track', {
+        method: 'POST',
+        body: JSON.stringify({
+          name: 'Microsoft.ApplicationInsights.' + IKEY.replace(/-/g, '') + '.Event',
+          time: new Date().toISOString(),
+          iKey: IKEY,
+          tags: { 'ai.device.type': 'Browser', 'ai.operation.name': props.page, 'ai.internal.sdkVersion': 'labsyria-event:1' },
+          data: { baseType: 'EventData', baseData: { ver: 2, name: name, properties: props } }
+        }),
+        mode: 'cors',
+        keepalive: true
+      })['catch'](function () { /* offline or blocked */ });
+    } catch (e) { /* analytics must never break the page */ }
+  }
+
+  function tapKind(a) {
+    var href = a.href || '', host = a.hostname || '';
+    if (/^tel:/i.test(href)) { return 'phone'; }
+    if (/^mailto:/i.test(href)) { return 'email'; }
+    if (host === 'apps.apple.com' || host === 'itunes.apple.com') { return 'app_store'; }
+    if (host === 'play.google.com') { return 'play_store'; }
+    // With a number it is a message to us. Without one it is a share button, which is not contact.
+    if (host === 'wa.me' && /^\/\d/.test(a.pathname)) { return 'whatsapp'; }
+    if (/(^|\.)whatsapp\.com$/.test(host) && /[?&]phone=\d/.test(a.search)) { return 'whatsapp'; }
+    if (a.hasAttribute('download') || /\.(pdf|docx?|xlsx?|pptx?|csv|zip|apk|exe)$/i.test(a.pathname || '')) { return 'download'; }
+    return '';
+  }
+
+  var tapped = {};
+  function onTap(e) {
+    try {
+      // Real taps only, by any button except the right one.
+      if (!e.isTrusted || e.button === 2 || !e.target || !e.target.closest) { return; }
+      var a = e.target.closest('a[href]');
+      var kind = a && tapKind(a);
+      if (!kind || tapped[kind]) { return; }
+      tapped[kind] = true;
+      track('Tap', { kind: kind });
+    } catch (err) { /* as above */ }
+  }
+  document.addEventListener('click', onTap, true);
+  document.addEventListener('auxclick', onTap, true);
+
+  var seconds = 0, halfway = false;
+  function checkDepth() {
+    var d = document.documentElement;
+    if ((window.pageYOffset || d.scrollTop || 0) + window.innerHeight >= d.scrollHeight / 2) { halfway = true; }
+  }
+  var reading = setInterval(function () {
+    if (document.visibilityState !== 'visible') { return; }
+    seconds += 1;
+    if (!halfway) { checkDepth(); }
+    if (seconds >= 15 && halfway) {
+      clearInterval(reading);
+      track('Read', {});
+    }
+  }, 1000);
+
   /* Fallback beacon. Much of the audience is inside Syria, where the Azure CDN
      that hosts the SDK may be slow or unreachable. If the SDK never loads we
      would silently count nobody, so post one minimal pageview straight to the
