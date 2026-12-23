@@ -78,9 +78,7 @@ html[dir=rtl] .lx-proof b{text-align:right}
 /* keep the hero buttons clear of the tracking bar on phones */
 @media(max-width:900px){body:has(#ls-consent) .lx-hero .wrap{padding-bottom:172px}}
 
-.lx-mk{list-style:none;margin:0 0 14px;padding:0;color:var(--muted);font-size:.95rem;line-height:1.75}
-.lx-mk li{padding:7px 0}
-.lx-mk b{display:block;color:var(--ink,#172E4B);font-weight:600}
-.lx-mk bdi{white-space:nowrap}
-.lx-mk li>bdi{display:inline-block;margin-right:14px}
-html[dir=rtl] .lx-mk li>bdi{margin:0 0 0 14px}
+.lx-types .gov{display:flex;align-items:center;gap:14px;padding:16px 18px}
+.lx-types .gov .ic{margin:0;flex:none}
+.lx-types .gov h3{margin:0}
+@media(max-width:760px){.lx-types{gap:10px}}
