@@ -1,7 +1,7 @@
 /* Laboratory system page, 23 Dec 2026 */
 .lx-hero{position:relative;isolation:isolate;min-height:min(88svh,820px);display:flex;align-items:flex-end;background:#0a1726;color:#fff;overflow:hidden}
-.lx-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:75% 50%;z-index:-2}
-html[dir=rtl] .lx-hero>img{transform:scaleX(-1)}
+.lx-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:75% 50%;z-index:-2}
+html[dir=rtl] .lx-hero img{transform:scaleX(-1)}
 .lx-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0a1726f0 0,#0a1726b0 38%,#0a172610 70%),linear-gradient(0deg,#0a1726 0,#0a172600 36%)}
 html[dir=rtl] .lx-hero::after{background:linear-gradient(270deg,#0a1726f0 0,#0a1726b0 38%,#0a172610 70%),linear-gradient(0deg,#0a1726 0,#0a172600 36%)}
 .lx-hero .wrap{width:100%;padding-block:120px clamp(48px,7vw,88px)}
@@ -58,9 +58,11 @@ html[dir=rtl] .lx-hero::after{background:linear-gradient(270deg,#0a1726f0 0,#0a1
 .lx-close .lx-lead{color:#c6d3df}.lx-close .lx-link{display:inline-block;margin-top:22px;color:#fff}
 .lx-close .card{color:var(--body)}
 @media(max-width:900px){
-.lx-hero{min-height:86svh}
-.lx-hero>img{object-position:88% 50%}
-.lx-hero::after,html[dir=rtl] .lx-hero::after{background:linear-gradient(0deg,#0a1726 0,#0a1726ec 44%,#0a172630 80%,#0a172670 100%)}
+.lx-hero{min-height:0;display:block;background:#fff}
+.lx-hero img,html[dir=rtl] .lx-hero img{position:static;display:block;height:62vw;max-height:31svh;object-position:50% 45%;transform:none}
+.lx-hero::after,html[dir=rtl] .lx-hero::after{inset:0 0 auto;height:62vw;max-height:31svh;background:linear-gradient(0deg,#fff 0,#fff0 26%);z-index:0}
+.lx-hero h1{color:var(--ink);font-size:clamp(1.95rem,8.6vw,3.2rem)}.lx-hero p{color:#3c4d60;margin-top:10px;font-size:1.04rem;line-height:1.7}.lx-hero .lx-acts{margin-top:18px}.lx-hero .lx-link{color:var(--ink)}
+.lx-hero .wrap{position:relative;z-index:1;padding-block:10px 40px}
 .lx-prob,.lx-grid,.lx-faq,.lx-three{grid-template-columns:minmax(0,1fr)}
 .lx-prob>img{max-height:340px}
 .lx-four{grid-template-columns:1fr 1fr}
