@@ -84,15 +84,15 @@
     var en = 'We use the Meta Pixel to measure our Facebook and Instagram adverts and show them to visitors of this site. No form data is sent. ' + link + 'Details</a>';
     if (!ask) {
       yes = ['حسناً', 'OK']; no = ['لا، أوقفوه', 'No, turn it off'];
-      ar = 'يعمل على هذا الموقع بكسل ميتا لقياس إعلاناتنا على فيسبوك وإنستغرام وإظهارها لزوّار الموقع، ويمكنك إيقافه الآن. لا نرسل أي بيانات من النماذج. ' + link + 'التفاصيل</a>';
-      en = 'This site runs the Meta Pixel to measure our Facebook and Instagram adverts and show them to visitors. You can turn it off now. No form data is sent. ' + link + 'Details</a>';
+      ar = 'يعمل هنا بكسل ميتا لقياس إعلاناتنا وإظهارها لزوّار الموقع. ' + link + 'التفاصيل</a>';
+      en = 'The Meta Pixel runs here to measure our adverts and show them to visitors. ' + link + 'Details</a>';
     }
     function two(t) { return '<span data-ar>' + t[0] + '</span><span data-en>' + t[1] + '</span>'; }
     b.innerHTML =
-      '<p style="margin:0;flex:1 1 260px">' + two([ar, en]) + '</p>' +
+      '<p style="margin:0;flex:1 1 190px">' + two([ar, en]) + '</p>' +
       '<span style="display:flex;gap:8px">' +
-      '<button type="button" data-v="yes" style="padding:8px 14px;border-radius:8px;border:0;background:#0b7a75;color:#fff;font:inherit;cursor:pointer">' + two(yes) + '</button>' +
-      '<button type="button" data-v="no" style="padding:8px 14px;border-radius:8px;border:1px solid #c9cfd8;background:#fff;color:#1b1f2a;font:inherit;cursor:pointer">' + two(no) + '</button></span>';
+      '<button type="button" data-v="yes" style="padding:7px 11px;border-radius:8px;white-space:nowrap;border:0;background:#0b7a75;color:#fff;font:inherit;cursor:pointer">' + two(yes) + '</button>' +
+      '<button type="button" data-v="no" style="padding:7px 11px;border-radius:8px;white-space:nowrap;border:1px solid #c9cfd8;background:#fff;color:#1b1f2a;font:inherit;cursor:pointer">' + two(no) + '</button></span>';
     b.addEventListener('click', function (e) {
       var t = e.target.closest ? e.target.closest('button[data-v]') : null;
       if (!t) return;

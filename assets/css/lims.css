@@ -75,3 +75,5 @@ html[dir=rtl] .lx-hero::after{background:linear-gradient(270deg,#0a1726f0 0,#0a1
 html[dir=rtl] .lx-proof b{text-align:right}
 .lx-proof div>span{display:block;line-height:1.75;font-size:.97rem;margin-top:4px}
 @media(max-width:900px){.lx-proof .wrap{grid-template-columns:1fr 1fr;gap:24px 20px}}
+/* keep the hero buttons clear of the tracking bar on phones */
+@media(max-width:900px){body:has(#ls-consent) .lx-hero .wrap{padding-bottom:172px}}
