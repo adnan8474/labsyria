@@ -732,3 +732,12 @@ table.cmp td{color:var(--muted)}table.cmp td.yes{color:var(--ink,#172E4B);font-w
 @media(max-width:1100px){.rl-pillars{grid-template-columns:1fr 1fr}.rl-pillars .rl-pillar:last-child{grid-column:1 / -1}}
 @media(max-width:940px){.rl-y27-grid,.rl-her-grid,.rl-today-strip{grid-template-columns:1fr}}
 @media(max-width:700px){.rl-pillars{grid-template-columns:1fr}.rl-steps{grid-template-columns:1fr;gap:12px}.rl-her-band .stats{grid-template-columns:1fr 1fr;row-gap:28px}.rl-her-band .stats .s:nth-child(3)::before{display:none}}
+
+/* Arabic and English on one page: one language at a time, and English or numbers always read left to right */
+html[lang="ar"] .chk .q [data-en],html[lang="en"] .chk .q [data-ar]{display:none}
+.chk .q b span{color:inherit;font-size:inherit;margin-top:0}
+.refs{direction:ltr;text-align:left}
+bdi[dir="ltr"]{white-space:nowrap}
+html[dir="rtl"] #uHint{text-align:right}
+.rsheet .fillrow>span,.rsheet .deczone{min-width:0;overflow-wrap:anywhere}
+@media screen and (max-width:760px){.rsheet .reftable{display:block;overflow-x:auto;margin-bottom:22px}.rsheet .reftable caption{max-width:calc(100vw - 44px);padding-inline:12px}.datatable th,.datatable td{padding-inline:8px}}
