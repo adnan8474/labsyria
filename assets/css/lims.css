@@ -59,8 +59,10 @@ html[dir=rtl] .lx-hero::after{background:linear-gradient(270deg,#0a1726f0 0,#0a1
 .lx-close .card{color:var(--body)}
 @media(max-width:900px){
 .lx-hero{min-height:0;display:block;background:#fff}
-.lx-hero img,html[dir=rtl] .lx-hero img{position:static;display:block;height:62vw;max-height:31svh;object-position:50% 45%;transform:none}
-.lx-hero::after,html[dir=rtl] .lx-hero::after{inset:0 0 auto;height:62vw;max-height:31svh;background:linear-gradient(0deg,#fff 0,#fff0 26%);z-index:0}
+.lx-hero img,html[dir=rtl] .lx-hero img{position:static;display:block;height:100%;object-position:50% 30%;transform:none}
+.lx-hero picture{display:block;position:relative;height:70vw;max-height:33svh;overflow:hidden}
+.lx-hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;transition:opacity .5s}.lx-hero video.on{opacity:1}
+.lx-hero::after,html[dir=rtl] .lx-hero::after{inset:0 0 auto;height:70vw;max-height:33svh;background:linear-gradient(0deg,#fff 0,#fff0 14%);pointer-events:none;z-index:0}
 .lx-hero h1{color:var(--ink);font-size:clamp(1.95rem,8.6vw,3.2rem)}.lx-hero p{color:#3c4d60;margin-top:10px;font-size:1.04rem;line-height:1.7}.lx-hero .lx-acts{margin-top:18px}.lx-hero .lx-link{color:var(--ink)}
 .lx-hero .wrap{position:relative;z-index:1;padding-block:10px 40px}
 .lx-prob,.lx-grid,.lx-faq,.lx-three{grid-template-columns:minmax(0,1fr)}
