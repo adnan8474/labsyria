@@ -73,5 +73,5 @@ html[dir=rtl] .lx-hero::after{background:linear-gradient(270deg,#0a1726f0 0,#0a1
 .lx-proof .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;padding-block:34px}
 .lx-proof b{display:block;color:#fff;font-size:1.25rem;line-height:1.5}
 html[dir=rtl] .lx-proof b{text-align:right}
-.lx-proof span span{display:inline}.lx-proof div>span{display:block;line-height:1.75;font-size:.97rem;margin-top:4px}
+.lx-proof div>span{display:block;line-height:1.75;font-size:.97rem;margin-top:4px}
 @media(max-width:900px){.lx-proof .wrap{grid-template-columns:1fr 1fr;gap:24px 20px}}
