@@ -1,11 +1,22 @@
 {
   "product": "Catenix",
   "channel": "lab-helou",
-  "version": "1.0.58",
-  "url": "https://labsyriaportal.blob.core.windows.net/releases/CatenixSetup-1.0.58.exe?spr=https&sv=2026-02-06&si=appliance-read&sr=b&sig=yg2uY3OOz5SnG57uB1By24ah%2Fb%2BKLHFTUUWwN%2BT9uCw%3D",
-  "sha256": "53671b0aeccbf2ebfc15bc74ca6d562eb32fa5ba0fb1107adef08889991ee29d",
-  "size": 151634377,
-  "released_at": "2026-12-23T07:46:43Z",
+  "version": "1.0.59",
+  "url": "https://labsyriaportal.blob.core.windows.net/releases/CatenixSetup-1.0.59.exe?spr=https&sv=2026-02-06&si=appliance-read&sr=b&sig=01AOboJsKBPtEfGkpGr7%2BLB1wz3ptLupWuKMVtZQiA0%3D",
+  "sha256": "c82587d3cb89fc0b2febbf6c1c1fb767bb4694e108b8315e96d290b8933ef9d9",
+  "size": 211832529,
+  "released_at": "2026-12-24T20:30:55Z",
   "notes": "",
-  "sig": "TmE43eImIe7pXPkbo4U4psgWecDhd3oMA2CGOb8yzhoL9ejIOKT0l7SYtUvTKzzApimoM/vH4FtrQdhflWNgAg=="
+  "sig": "A5wamJ0i0B9dE3yd5QvjjM1SX9MFF2Yz3OKgu5OAj+BCni4MzJ/bRYWVJOU2D8jTwvP/UkJckk9MuNedl3iOAQ==",
+  "delta": {
+    "product": "Catenix",
+    "kind": "delta",
+    "channel": "lab-helou",
+    "from": "1.0.58",
+    "version": "1.0.59",
+    "url": "https://labsyriaportal.blob.core.windows.net/releases/CatenixDelta-1.0.58-1.0.59.zip?spr=https&sv=2026-02-06&si=appliance-read&sr=b&sig=g22SAxtWYUM%2BS9HxjBDI6lG5PQh8cPSl29esQKerYeU%3D",
+    "sha256": "39c4d55cba32cb626292594da658587c86279892e7b73efd78ea57ca553b9f88",
+    "size": 66360337,
+    "sig": "U8TGd6YtMbvUYR3hmelUw5szpGCfj8fb/HkPgv4VtuIoCZjFmOi6BgwHErapMSGpMZUQRbh9YaAqesB6PK/bDw=="
+  }
 }
