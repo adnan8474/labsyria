@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ربط الأجهزة والأنظمة الطبية: HL7 وASTM وDICOM · LabSyria</title>
+<meta name="description" content="نربط أجهزة التحليل ونظام المختبر بأنظمة المشفى والعيادة عبر معايير HL7 وASTM وPOCT1-A وFHIR، وننقل صور الأشعة عبر DICOM عند الطلب. تعرّف على الخطوات."/>
+<meta name="keywords" content="تجهيزات طبية ومخبرية, مستلزمات مخبرية, أجهزة مخبرية, أجهزة تحليل, كواشف مخبرية, مستلزمات طبية, معدات مخبرية, مستلزمات المخابر, مستودع تجهيزات طبية, أجهزة تحاليل, مخابر طبية, تجهيزات طبية سوريا, IVD Syria, point-of-care testing, lab supplies Syria"/>
+<link rel="canonical" href="https://labsyria.com/system-integration/"/>
+<meta name="author" content="POCTIFY LTD"/>
+<meta name="robots" content="index, follow, max-image-preview:large"/>
+<meta name="theme-color" content="#0AA23C"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="LabSyria"/>
+<meta property="og:title" content="ربط الأجهزة والأنظمة الطبية: HL7 وASTM وDICOM · LabSyria"/>
+<meta property="og:description" content="نربط أجهزة التحليل ونظام المختبر بأنظمة المشفى والعيادة عبر معايير HL7 وASTM وPOCT1-A وFHIR، وننقل صور الأشعة عبر DICOM عند الطلب. تعرّف على الخطوات."/>
+<meta property="og:url" content="https://labsyria.com/system-integration/"/>
+<meta property="og:image" content="https://labsyria.com/assets/img/connect/integration-share.jpg"/>
+<meta property="og:locale" content="ar_SY"/>
+<meta property="og:locale:alternate" content="en_US"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:image" content="https://labsyria.com/assets/img/connect/integration-share.jpg"/>
+<link rel="alternate" hreflang="ar" href="https://labsyria.com/system-integration/?lang=ar"/>
+<link rel="alternate" hreflang="ar-SY" href="https://labsyria.com/system-integration/?lang=ar"/>
+<link rel="alternate" hreflang="en" href="https://labsyria.com/system-integration/?lang=en"/>
+<link rel="alternate" hreflang="x-default" href="https://labsyria.com/system-integration/"/>
+<link rel="icon" href="/favicon.ico?v=4" sizes="32x32"/>
+<link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml"/>
+<link rel="icon" href="/assets/img/favicon-64.png?v=4" type="image/png" sizes="64x64"/>
+<link rel="icon" href="/assets/img/favicon-192.png?v=4" type="image/png" sizes="192x192"/>
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=3"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&family=Readex+Pro:wght@200;300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/css/site.css?v=20261223"/>
+<link rel="stylesheet" href="/assets/css/lims.css?v=20261223f"/>
+<script src="/assets/js/analytics.js" defer></script>
+<script src="/assets/js/meta-pixel.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","MedicalBusiness"],"@id":"https://labsyria.com/#org","name":"LabSyria","alternateName":["لاب سيريا","لاب سوريا"],"subjectOf":{"@type":"WebPage","url":"https://labsyria.com/about/#heritage","name":"Syrian Agency, since 1987"},"url":"https://labsyria.com/","logo":"https://labsyria.com/assets/img/og.jpg","image":"https://labsyria.com/assets/img/og.jpg","description":"Laboratory software, laboratory governance and ISO 15189 readiness, a free Arabic lab-science academy, and IVD distribution in Syria, continuing the work of Syrian Agency (Damascus, since 1987). A new product range launches in 2027.","foundingLocation":{"@type":"Place","name":"Damascus, Syria"},"foundingDate":"1987","parentOrganization":{"@type":"Organization","name":"POCTIFY LTD"},"telephone":"+963-11-2222797","email":"info@labsyria.com","address":{"@type":"PostalAddress","streetAddress":"108 Mussalam Baroodi Street","addressLocality":"Damascus","postOfficeBoxNumber":"11667","addressCountry":"SY"},"areaServed":{"@type":"Country","name":"Syria"},"knowsAbout":["ISO 15189","Laboratory governance","Laboratory information system","External quality assessment","نظام معلومات المختبر","حوكمة المختبر","In vitro diagnostics","Point-of-care testing","Laboratory quality control","Clinical chemistry","Hematology","Molecular diagnostics","IVD distribution","تجهيزات طبية ومخبرية","مستلزمات مخبرية","أجهزة تحليل","كواشف مخبرية","أجهزة مخبرية"],"keywords":"تجهيزات طبية ومخبرية, مستلزمات مخبرية, أجهزة مخبرية, أجهزة تحليل, كواشف مخبرية, مستلزمات طبية, معدات مخبرية, مستلزمات المخابر, مستودع تجهيزات طبية, أجهزة تحاليل, مخابر طبية, تجهيزات طبية سوريا, IVD Syria, point-of-care testing, lab supplies Syria","slogan":"تجهيزات طبية ومخبرية وأكاديمية عربية للمختبر في سوريا","sameAs":["https://poctify.com","https://learn.labsyria.com"],"member":{"@type":"Person","@id":"https://www.adnanalrefai.net/#person","name":"Adnan Alrefai","alternateName":"عدنان الرفاعي","url":"https://www.adnanalrefai.net/","sameAs":["https://www.adnanalrefai.net/","https://www.linkedin.com/in/adnan-alrefai-69a53842","https://orcid.org/0009-0004-1559-075X"]}},{"@type":"WebSite","@id":"https://labsyria.com/#site","name":"LabSyria","url":"https://labsyria.com/","inLanguage":["ar","en"],"publisher":{"@id":"https://labsyria.com/#org"}}]}</script>
+
+<link rel="stylesheet" href="/assets/css/connect.css?v=20261228"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "ربط الأجهزة والأنظمة الطبية: HL7 وASTM وDICOM", "description": "نربط أجهزة التحليل ونظام المختبر بأنظمة المشفى والعيادة عبر معايير HL7 وASTM وPOCT1-A وFHIR، وننقل صور الأشعة عبر DICOM عند الطلب. تعرّف على الخطوات.", "url": "https://labsyria.com/system-integration/", "image": "https://labsyria.com/assets/img/connect/integration-share.jpg", "provider": {"@id": "https://labsyria.com/#org"}, "areaServed": {"@type": "Country", "name": "Syria"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://labsyria.com/"}, {"@type": "ListItem", "position": 2, "name": "ربط الأجهزة والأنظمة", "item": "https://labsyria.com/system-integration/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main"><span data-ar>تخطَّ إلى المحتوى</span><span data-en>Skip to content</span></a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M6 3h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+<symbol id="i-net" viewBox="0 0 24 24"><path d="M4 8.2 12 4.5l8 3.7v4"/><path d="M4 8.2v7.6l8 3.7 4-1.8"/><path d="M4 8.2 12 11.9l8-3.7"/><path d="M12 11.9v7.6"/><path d="M16.4 16.6 18.3 18.5 22 14.4"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.8v5.2c0 4-3 7-7 8-4-1-7-4-7-8V5.8z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.6"/><path d="M12 6 15 11.2H9z"/><path d="M8.6 13.6 7.4 21 12 18.3 16.6 21l-1.2-7.4"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+<symbol id="i-support" viewBox="0 0 24 24"><path d="M20.4 6.6a4.4 4.4 0 0 1-5.9 5.9L6.2 20.8 3.2 17.8l8.3-8.3a4.4 4.4 0 0 1 5.9-5.9l-2.9 2.9 2.9 2.9z"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24"><path d="M9.5 3h5"/><path d="M11 3v7.3M13 3v7.3"/><path d="M11 10.3C7.6 11.7 5.6 14.7 6.5 17.6 7.3 20.1 9.5 21 12 21s4.7-.9 5.5-3.4c.9-2.9-1.1-5.9-4.5-7.3"/><path d="M7.4 16.4h9.2"/></symbol>
+<symbol id="i-fb" viewBox="0 0 24 24"><path d="M14 8h2V5h-2c-2 0-3 1.2-3 3v2H9v3h2v6h3v-6h2l.5-3H14V8.5c0-.3.2-.5.5-.5z"/></symbol>
+<symbol id="i-ig" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></symbol>
+<symbol id="i-in" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 10v6M8 7v.5M12 16v-3.5a2 2 0 0 1 4 0V16"/></symbol>
+</defs></svg>
+<div class="topbar"><div class="wrap">
+  <div class="tb-left">
+    <span class="hide-sm"><svg class="ic"><use href="#i-pin"/></svg><span data-ar>دمشق، سوريا</span><span data-en>Damascus, Syria</span></span>
+    <span class="hide-sm"><svg class="ic"><use href="#i-phone"/></svg><a href="tel:+963112222797" dir="ltr">+963 11 2222 797</a></span>
+    <span><a href="mailto:info@labsyria.com"><svg class="ic"><use href="#i-mail"/></svg> info@labsyria.com</a></span>
+  </div>
+  <div class="tb-right en-only">
+    <a href="/distributors/#partner"><span data-ar>هل أنت مصنّع؟ كن شريكنا</span><span data-en>Are you a manufacturer? Partner with us</span></a>
+  </div>
+</div></div>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/" aria-label="LabSyria"><img class="logo" src="/assets/img/logo.png" alt="LabSyria لاب سيريا"/></a>
+  <nav class="main"><a href="/products/" class=""><span data-ar>المنتجات</span><span data-en>Products</span></a>
+<a href="/services/" class=""><span data-ar>الخدمات</span><span data-en>Services</span></a>
+<a href="/lims/" class="active"><span data-ar>نظام المختبر</span><span data-en>Lab system</span></a>
+<a href="/academy/" class=""><span data-ar>الأكاديمية</span><span data-en>Academy</span></a>
+<a href="/resources/" class=""><span data-ar>المصادر</span><span data-en>Resources</span></a>
+<a href="/news/" class=""><span data-ar>مقالات</span><span data-en>Articles</span></a>
+<a href="/distributors/" class=""><span data-ar>للمصنّعين</span><span data-en>For Manufacturers</span></a>
+<a href="/about/" class=""><span data-ar>من نحن</span><span data-en>About</span></a>
+</nav>
+  <div class="hactions">
+    <button class="lang" id="langBtn"><span data-ar dir="ltr">EN</span><span data-en>ع</span></button>
+    <a class="btn btn-primary" href="/quote/"><span data-ar>اطلب عرض سعر</span><span data-en>Request a quote</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+  </div>
+</div></header>
+<div class="drawer" id="drawer"><button class="x" id="drawerX">&times;</button>
+<a href="/"><span data-ar>الرئيسية</span><span data-en>Home</span></a>
+<a href="/products/"><span data-ar>المنتجات</span><span data-en>Products</span></a>
+<a href="/services/"><span data-ar>الخدمات</span><span data-en>Services</span></a>
+<a href="/lims/"><span data-ar>نظام المختبر</span><span data-en>Lab system</span></a>
+<a href="/academy/"><span data-ar>الأكاديمية</span><span data-en>Academy</span></a>
+<a href="/resources/"><span data-ar>المصادر</span><span data-en>Resources</span></a>
+<a href="/news/"><span data-ar>مقالات</span><span data-en>Articles</span></a>
+<a href="/distributors/"><span data-ar>للمصنّعين</span><span data-en>For Manufacturers</span></a>
+<a href="/about/"><span data-ar>من نحن</span><span data-en>About</span></a>
+
+<a href="/quote/"><span data-ar>اطلب عرض سعر</span><span data-en>Request a quote</span></a>
+<a href="/contact/"><span data-ar>تواصل معنا</span><span data-en>Contact</span></a>
+</div><main id="main">
+<section class="lx-hero cx-hero"><picture><source media="(max-width:900px)" srcset="/assets/img/connect/integration-720.webp"/><img src="/assets/img/connect/integration.webp" alt="" width="1536" height="1024" fetchpriority="high"/></picture>
+<div class="wrap"><div class="c"><h1><span data-ar>أجهزتك وأنظمتك تتبادل النتائج تلقائياً</span><span data-en>Your devices and systems exchange results automatically</span></h1><p><span data-ar>تخرج النتيجة من الجهاز مرة واحدة، ثم تصل إلى المختبر والعيادة والمشفى كما قيست. نبني هذا الربط بالمعايير الدولية، ونختبره معك قبل التشغيل.</span><span data-en>A result leaves the device once, then reaches the laboratory, the clinic and the hospital as it was measured. We build the connection on international standards and test it with you before go-live.</span></p>
+<div class="lx-acts"><a class="btn btn-primary" href="#quote"><span data-ar>أخبرنا بأجهزتك</span><span data-en>Tell us your devices</span></a><a class="lx-link" href="#standards"><span data-ar>المعايير التي نعمل بها</span><span data-en>The standards we work with</span></a></div></div></div></section><section class="section lx"><div class="wrap"><h2><span data-ar>ما الذي يمكن ربطه؟</span><span data-en>What can be connected?</span></h2><div class="lx-three"><div><h3><span data-ar>أجهزة التحليل</span><span data-en>Laboratory analysers</span></h3><p><span data-ar>الكيمياء والدم والهرمونات والتخثر والبول وغازات الدم، عبر الشبكة أو المنفذ التسلسلي.</span><span data-en>Chemistry, haematology, hormones, coagulation, urine and blood gas, over the network or the serial port.</span></p></div><div><h3><span data-ar>أجهزة الفحص بجانب المريض</span><span data-en>Bedside testing devices</span></h3><p><span data-ar>مقاييس السكر وغازات الدم وأجهزة الفحص السريع التي ترسل نتائجها إلى نظام مركزي.</span><span data-en>Glucose meters, blood gas and rapid testing devices that send their results to a central system.</span></p></div><div><h3><span data-ar>نظام المشفى أو العيادة</span><span data-en>The hospital or clinic system</span></h3><p><span data-ar>يستقبل المختبر الطلب من القسم، وتعود النتيجة المعتمدة إلى ملف المريض.</span><span data-en>The laboratory receives the order from the ward, and the released result returns to the patient's record.</span></p></div><div><h3><span data-ar>مختبر آخر</span><span data-en>Another laboratory</span></h3><p><span data-ar>إحالة العيّنة ومتابعتها، ثم استلام نتيجتها في زيارة المريض نفسها.</span><span data-en>Refer a sample, follow it, and receive its result in the same patient visit.</span></p></div><div><h3><span data-ar>أجهزة التصوير</span><span data-en>Imaging devices</span></h3><p><span data-ar>إرسال صور الأشعة من الجهاز إلى أرشيف الصور عبر DICOM، عند الطلب.</span><span data-en>Sending images from the device to the image archive over DICOM, on request.</span></p></div><div><h3><span data-ar>تطبيقات وأنظمة أخرى</span><span data-en>Other applications and systems</span></h3><p><span data-ar>قراءة النتائج بمفتاح وصول وصلاحية محدّدة لكل جهة.</span><span data-en>Reading results with an access key and defined permissions for each party.</span></p></div></div></div></section><section class="section lx bg-paper" id="standards"><div class="wrap"><h2><span data-ar>المعايير التي نعمل بها</span><span data-en>The standards we work with</span></h2><p class="lx-lead"><span data-ar>لكل معيار عمل محدّد. يوضّح الجدول ما ينقله كل معيار وحالته عندنا اليوم.</span><span data-en>Each standard has its own job. The table says what each one carries and where it stands with us today.</span></p><table class="cx-table"><thead><tr><th scope="col"><span data-ar>المعيار</span><span data-en>Standard</span></th><th scope="col"><span data-ar>ماذا ينقل</span><span data-en>What it carries</span></th><th scope="col"><span data-ar>الحالة</span><span data-en>Status</span></th></tr></thead><tbody><tr><th scope="row"><span data-ar>ASTM (LIS1 وLIS2)</span><span data-en>ASTM (LIS1 and LIS2)</span></th><td data-l="ماذا ينقل" data-le="What it carries"><span data-ar>النتائج من أجهزة التحليل، والطلبات إليها حين يدعم الجهاز ذلك</span><span data-en>Results from analysers, and orders to them where the analyser supports it</span></td><td data-l="الحالة" data-le="Status"><span data-ar>متاح</span><span data-en>Available</span></td></tr><tr><th scope="row"><span data-ar>HL7 v2</span><span data-en>HL7 v2</span></th><td data-l="ماذا ينقل" data-le="What it carries"><span data-ar>النتائج من الأجهزة، والطلبات والنتائج بين المختبر ونظام المشفى</span><span data-en>Results from analysers, and orders and results between the laboratory and the hospital system</span></td><td data-l="الحالة" data-le="Status"><span data-ar>متاح</span><span data-en>Available</span></td></tr><tr><th scope="row"><span data-ar>POCT1-A</span><span data-en>POCT1-A</span></th><td data-l="ماذا ينقل" data-le="What it carries"><span data-ar>نتائج أجهزة الفحص بجانب المريض وضبط جودتها</span><span data-en>Results and quality control from bedside testing devices</span></td><td data-l="الحالة" data-le="Status"><span data-ar>متاح، بعد التحقق من طراز الجهاز</span><span data-en>Available, once the device model is checked</span></td></tr><tr><th scope="row"><span data-ar>FHIR R4</span><span data-en>FHIR R4</span></th><td data-l="ماذا ينقل" data-le="What it carries"><span data-ar>بيانات المريض والنتائج للأنظمة والتطبيقات الحديثة</span><span data-en>Patient data and results for newer systems and applications</span></td><td data-l="الحالة" data-le="Status"><span data-ar>متاح، ويُضبط مع الجهة الأخرى</span><span data-en>Available, set up with the other side</span></td></tr><tr><th scope="row"><span data-ar>DICOM</span><span data-en>DICOM</span></th><td data-l="ماذا ينقل" data-le="What it carries"><span data-ar>الصور من جهاز التصوير إلى نظام أرشفة الصور PACS</span><span data-en>Images from the imaging device to the PACS archive</span></td><td data-l="الحالة" data-le="Status"><span data-ar>عند الطلب</span><span data-en>On request</span></td></tr></tbody></table><p class="lx-cap"><span data-ar>شرح مبسّط لكل معيار:</span><span data-en>A plain explanation of each:</span> <a href="/hl7-astm-explained/"><span data-ar>HL7 وASTM</span><span data-en>HL7 and ASTM</span></a><span data-ar>، </span><span data-en>, </span><a href="/poct-device-connection/">POCT1-A</a><span data-ar>، </span><span data-en>, </span><a href="/dicom-pacs/"><span data-ar>DICOM وPACS</span><span data-en>DICOM and PACS</span></a></p></div></section><section class="section lx"><div class="wrap"><h2><span data-ar>خطوات الربط</span><span data-en>How the connection is made</span></h2><ol class="cx-steps"><li><h3><span data-ar>نعرف ما عندك</span><span data-en>We learn what you have</span></h3><p><span data-ar>أسماء الأجهزة والأنظمة وطرازاتها، وصورة للوحة المنافذ في كل جهاز.</span><span data-en>The names and models of the devices and systems, and a photo of each back panel.</span></p></li><li><h3><span data-ar>نراجع وثيقة الواجهة</span><span data-en>We review the interface document</span></h3><p><span data-ar>وثيقة من المورّد تصف الرسائل التي يرسلها الجهاز أو النظام. منها نعرف ما يصل وبأي شكل.</span><span data-en>A document from the supplier that describes the messages the device or system sends. It tells us what arrives and in what form.</span></p></li><li><h3><span data-ar>نضبط الربط ونختبره</span><span data-en>We set up and test</span></h3><p><span data-ar>نقارن النتائج الواصلة بشاشة الجهاز، تحليلاً تحليلاً ووحدةً وحدة.</span><span data-en>We compare the results that arrive with the analyser's screen, test by test and unit by unit.</span></p></li><li><h3><span data-ar>توافق أنت على التشغيل</span><span data-en>You approve go-live</span></h3><p><span data-ar>تراجع نتائج الاختبار وتوقّعها، ثم يبدأ العمل اليومي.</span><span data-en>You review and sign the test results, then daily work begins.</span></p></li><li><h3><span data-ar>نتابع الربط</span><span data-en>We follow the connection</span></h3><p><span data-ar>تعرض شاشة الأجهزة آخر اتصال لكل جهاز، فتعرف مبكراً إن توقف أحدها.</span><span data-en>The devices screen shows when each device last connected, so you learn early if one has stopped.</span></p></li></ol></div></section><section class="lx-proud"><div class="wrap"><h2><span data-ar>مطابقة النتيجة مع صاحبها</span><span data-en>Matching each result to its patient</span></h2><div class="lx-three"><div><h3><span data-ar>رقم العيّنة</span><span data-en>The sample number</span></h3><p><span data-ar>تُطابق النتيجة مع الأنبوب برقمه المطبوع. وما لم يُطابَق ينتظر مراجعة الفني.</span><span data-en>A result is matched to the tube by its printed number. Anything unmatched waits for the technologist.</span></p></div><div><h3><span data-ar>النتيجة كما وصلت</span><span data-en>The result as it arrived</span></h3><p><span data-ar>تُحفظ القيمة والوحدة وإشارة الجهاز كما أرسلها، ثم يراجعها المختبر ويعتمدها.</span><span data-en>The value, the unit and the device's flag are kept as sent, then the laboratory reviews and releases them.</span></p></div><div><h3><span data-ar>سجل الرسائل</span><span data-en>The message log</span></h3><p><span data-ar>يعرض النظام الرسائل الصادرة والواردة، وما نجح منها وما يحتاج إلى إعادة إرسال.</span><span data-en>The system shows outgoing and incoming messages, which succeeded and which need sending again.</span></p></div></div></div></section><section class="section lx"><div class="wrap lx-faq"><h2><span data-ar>أسئلة قبل الربط</span><span data-en>Questions before connecting</span></h2><div class="faqs"><details class="faq"><summary><span data-ar>هل يمكن ربط جهاز قديم؟</span><span data-en>Can an old device be connected?</span></summary><div class="faq-a"><p><span data-ar>كثير من الأجهزة القديمة فيها منفذ تسلسلي يرسل النتائج. أرسل لنا اسم الجهاز وطرازه وصورة للوحته الخلفية، ونخبرك بما يمكن ربطه قبل أي التزام.</span><span data-en>Many older devices have a serial port that sends results. Send us the name, the model and a photo of the back panel, and we will tell you what can be connected before any commitment.</span></p></div></details><details class="faq"><summary><span data-ar>ماذا يحدث للنتائج عند انقطاع الشبكة؟</span><span data-en>What happens to results when the network drops?</span></summary><div class="faq-a"><p><span data-ar>تحفظ بوابة الأجهزة ما وصلها من نتائج، ثم ترسلها إلى النظام حين تعود الشبكة. أما النتائج التي لم تغادر الجهاز، فيعتمد إرسالها على قدرة الجهاز نفسه على إعادة الإرسال.</span><span data-en>The device gateway keeps the results it has received and sends them to the system when the network returns. Results that never left the device depend on the device's own ability to resend.</span></p></div></details><details class="faq"><summary><span data-ar>من يتواصل مع الشركة المورّدة للجهاز أو النظام؟</span><span data-en>Who deals with the supplier of the device or the system?</span></summary><div class="faq-a"><p><span data-ar>نعدّ لك قائمة بما نحتاج إليه: وثيقة الواجهة والمنفذ والإعدادات. تطلبها من المورّد بصفتك صاحب الجهاز، ونتابع معه التفاصيل التقنية.</span><span data-en>We prepare a list of what we need: the interface document, the port and the settings. You ask the supplier as the owner of the device, and we follow up the technical details with them.</span></p></div></details><details class="faq"><summary><span data-ar>هل يمكن ربط نظام المشفى الذي نستخدمه؟</span><span data-en>Can the hospital system we use be connected?</span></summary><div class="faq-a"><p><span data-ar>نعم، حين يستطيع نظامكم إرسال البيانات واستقبالها عبر HL7 v2 أو FHIR. نبدأ برسالة تجريبية واحدة بين النظامين، ثم نوسّع الربط.</span><span data-en>Yes, where your system can send and receive data over HL7 v2 or FHIR. We begin with one test message between the two systems, then widen the connection.</span></p></div></details></div></div></section><section class="section lx"><div class="wrap"><h2><span data-ar>للمزيد</span><span data-en>Read more</span></h2><ul class="cx-more"><li><a href="/connect-analyser-to-lab-system/"><span data-ar>ربط جهاز التحليل بنظام المختبر</span><span data-en>Connecting an analyser to the laboratory system</span></a></li><li><a href="/hl7-astm-explained/"><span data-ar>شرح HL7 وASTM بالأمثلة</span><span data-en>HL7 and ASTM explained with examples</span></a></li><li><a href="/dicom-pacs/"><span data-ar>ربط صور الأشعة: DICOM وPACS</span><span data-en>Connecting images: DICOM and PACS</span></a></li><li><a href="/poct-device-connection/"><span data-ar>ربط أجهزة الفحص بجانب المريض</span><span data-en>Connecting bedside testing devices</span></a></li><li><a href="/lims/"><span data-ar>نظام المختبر</span><span data-en>The laboratory system</span></a></li></ul></div></section>
+<section class="lx-close" id="quote"><div class="wrap lx-prob">
+  <div>
+    <h2><span data-ar>أخبرنا بما تريد ربطه.</span><span data-en>Tell us what you want to connect.</span></h2>
+    <p class="lx-lead"><span data-ar>اكتب أسماء الأجهزة والأنظمة وطرازاتها. نراجعها ونخبرك بما يمكن ربطه وبما نحتاج إليه من المورّد.</span><span data-en>List the devices and systems with their models. We review them and tell you what can be connected and what we need from the supplier.</span></p>
+    <a class="lx-link" href="https://wa.me/963958736235?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%A7%D9%84%D9%85%D8%B2%D9%8A%D8%AF%20%D8%B9%D9%86%20%D8%B1%D8%A8%D8%B7%20%D8%A7%D9%84%D8%A3%D8%AC%D9%87%D8%B2%D8%A9%20%D9%88%D8%A7%D9%84%D8%A3%D9%86%D8%B8%D9%85%D8%A9." target="_blank" rel="noopener"><span data-ar>أو أرسلها مباشرة على واتساب</span><span data-en>Or send them on WhatsApp</span></a>
+  </div>
+  <div class="card nl-contact" data-lead-wrap><form class="nlf" data-lead-form data-lead-kind="lims" data-lead-place="system-integration" novalidate><div class="nlf-grid"><div class="nlf-f"><label for="lq-name"><span data-ar>الاسم الكامل</span><span data-en>Full name</span></label><input type="text" id="lq-name" name="name" autocomplete="name" required maxlength="120"/></div><div class="nlf-f"><label for="lq-wa"><span data-ar>رقم واتساب</span><span data-en>WhatsApp number</span></label><input type="tel" id="lq-wa" name="whatsapp" dir="ltr" inputmode="tel" autocomplete="tel" required placeholder="+963 9xx xxx xxx" maxlength="24"/></div><div class="nlf-f full"><label for="lq-an"><span data-ar>الأجهزة والأنظمة</span><span data-en>Devices and systems</span></label><textarea id="lq-an" name="analysers" data-x rows="4" maxlength="600" required data-ph-ar="مثال: جهاز كيمياء، جهاز دم، ونظام المشفى، مع اسم الشركة والطراز" data-ph-en="e.g. a chemistry analyser, a haematology analyser and the hospital system, with maker and model" placeholder="مثال: جهاز كيمياء، جهاز دم، ونظام المشفى، مع اسم الشركة والطراز"></textarea></div><div class="nlf-f"><label for="lq-lab"><span data-ar>مكان العمل</span><span data-en>Workplace</span> <span class="opt"><span data-ar>اختياري</span><span data-en>optional</span></span></label><input type="text" id="lq-lab" name="lab" autocomplete="organization" maxlength="160"/></div><div class="nlf-f"><label for="lq-city"><span data-ar>المدينة</span><span data-en>City</span> <span class="opt"><span data-ar>اختياري</span><span data-en>optional</span></span></label><select id="lq-city" name="city"><option value="" data-oar="اختر المحافظة" data-oen="Choose a governorate">اختر المحافظة</option><option value="Damascus" data-oar="دمشق" data-oen="Damascus">دمشق</option><option value="Rif Dimashq" data-oar="ريف دمشق" data-oen="Rif Dimashq">ريف دمشق</option><option value="Aleppo" data-oar="حلب" data-oen="Aleppo">حلب</option><option value="Homs" data-oar="حمص" data-oen="Homs">حمص</option><option value="Hama" data-oar="حماة" data-oen="Hama">حماة</option><option value="Latakia" data-oar="اللاذقية" data-oen="Latakia">اللاذقية</option><option value="Tartus" data-oar="طرطوس" data-oen="Tartus">طرطوس</option><option value="Idlib" data-oar="إدلب" data-oen="Idlib">إدلب</option><option value="Daraa" data-oar="درعا" data-oen="Daraa">درعا</option><option value="As-Suwayda" data-oar="السويداء" data-oen="As-Suwayda">السويداء</option><option value="Quneitra" data-oar="القنيطرة" data-oen="Quneitra">القنيطرة</option><option value="Deir ez-Zor" data-oar="دير الزور" data-oen="Deir ez-Zor">دير الزور</option><option value="Raqqa" data-oar="الرقة" data-oen="Raqqa">الرقة</option><option value="Al-Hasakah" data-oar="الحسكة" data-oen="Al-Hasakah">الحسكة</option><option value="Outside Syria" data-oar="خارج سوريا" data-oen="Outside Syria">خارج سوريا</option></select></div></div><p class="nlf-note"><span data-ar>نستخدم بياناتك لمعالجة طلبك والتواصل معك بشأنه، ولعرض إعلاناتنا على فيسبوك وإنستغرام، وفق سياسة الخصوصية.</span><span data-en>We use your details to handle your request and contact you about it, and to show our adverts on Facebook and Instagram, as set out in our privacy notice.</span> <a href="/privacy/"><span data-ar>الخصوصية</span><span data-en>Privacy</span></a></p><div class="nlf-actions"><button class="btn btn-primary" type="submit"><span data-ar>أرسل الطلب</span><span data-en>Send the request</span></button><p class="nlf-msg" data-lead-msg role="alert" aria-live="polite"></p></div></form><div class="nl-done" data-lead-done hidden tabindex="-1" role="status"><span class="nl-tick" aria-hidden="true"><svg><use href="#i-check"/></svg></span><h3><span data-ar>شكراً لك، وصلنا طلبك.</span><span data-en>Thank you, we have your request.</span></h3><p><span data-ar>نراجع ما كتبته ونعود إليك على واتساب خلال يوم عمل واحد.</span><span data-en>We review what you wrote and come back to you on WhatsApp within one working day.</span></p><p class="nl-follow-l"><span data-ar>تابع لاب سيريا على إنستغرام وفيسبوك</span><span data-en>Follow LabSyria on Instagram and Facebook</span></p><div class="nl-follow"><a href="https://www.instagram.com/labsyria/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>Instagram</a><a href="https://www.facebook.com/profile.php?id=61592507400602" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-fb"/></svg>Facebook</a></div></div></div>
+</div></section>
+</main><a class="wa" href="https://wa.me/963958736235?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8E%20%D9%84%D8%A7%D8%A8%20%D8%B3%D9%88%D8%B1%D9%8A%D8%A7%D8%8C%20%D8%A3%D8%A8%D8%AD%D8%AB%20%D8%B9%D9%86%3A%20" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.1a8.1 8.1 0 0 1-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3A8.1 8.1 0 1 1 12 20.1zm4.5-6.1c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.8c-.1-.2 0-.4.1-.5l.4-.5c.1-.1.1-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3A3 3 0 0 0 6.6 9c0 1.7 1.3 3.4 1.4 3.6.2.2 2.5 3.8 6 5.2.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.6-.1 1.4-.6 1.6-1.2.2-.5.2-1 .1-1.1z"/></svg></a>
+<footer class="site"><div class="wrap">
+  <div class="fgrid">
+    <div>
+      <a class="brand" href="/"><img class="logo" src="/assets/img/logo.png" alt="LabSyria"/></a>
+      <p class="about"><span data-ar>موزّع أجهزة ومستلزمات التشخيص المخبري في سوريا، وأكاديمية عربية مجانية لعلوم المختبر.</span><span data-en>An IVD distributor for Syria and a free Arabic-first academy for laboratory science.</span></p>
+    </div>
+    <div><h5><span data-ar>فئات المختبر</span><span data-en>Lab categories</span></h5><ul class="fcats">
+      <li><a href="/clinical-chemistry/"><span data-ar>الكيمياء الحيوية</span><span data-en>Clinical chemistry</span></a></li>
+      <li><a href="/hematology/"><span data-ar>تحاليل الدم</span><span data-en>Hematology</span></a></li>
+      <li><a href="/immunoassay/"><span data-ar>الهرمونات والمناعة</span><span data-en>Hormones &amp; immunoassay</span></a></li>
+      <li><a href="/rapid-immunoassay/"><span data-ar>الاختبارات السريعة</span><span data-en>Rapid tests</span></a></li>
+      <li><a href="/electrolytes-blood-gas/"><span data-ar>الشوارد وغازات الدم</span><span data-en>Electrolytes &amp; blood gas</span></a></li>
+      <li><a href="/coagulation/"><span data-ar>التخثّر</span><span data-en>Coagulation</span></a></li>
+      <li><a href="/urinalysis/"><span data-ar>تحليل البول</span><span data-en>Urinalysis</span></a></li>
+      <li><a href="/microbiology/"><span data-ar>الأحياء الدقيقة</span><span data-en>Microbiology</span></a></li>
+      <li><a href="/histopathology/"><span data-ar>التشريح المرضي</span><span data-en>Histopathology</span></a></li>
+      <li><a href="/blood-bank/"><span data-ar>بنك الدم</span><span data-en>Blood bank</span></a></li>
+      <li><a href="/molecular-pcr/"><span data-ar>التشخيص الجزيئي</span><span data-en>Molecular &amp; PCR</span></a></li>
+      <li><a href="/quality-control/"><span data-ar>ضبط الجودة</span><span data-en>Quality control</span></a></li>
+      <li><a href="/lab-equipment/"><span data-ar>الأجهزة والماصات</span><span data-en>Equipment &amp; pipettes</span></a></li>
+      <li><a href="/consumables/"><span data-ar>المستهلكات</span><span data-en>Consumables</span></a></li></ul></div>
+    <div><h5><span data-ar>المنصّة</span><span data-en>Company</span></h5><ul>
+      <li><a href="/quote/"><span data-ar>اطلب عرض سعر</span><span data-en>Request a quote</span></a></li>
+      <li><a href="/request/"><span data-ar>اطلب منتجاً غير مدرج</span><span data-en>Request an item</span></a></li>
+      <li><a href="/services/"><span data-ar>الخدمات</span><span data-en>Services</span></a></li>
+      <li><a href="/products/"><span data-ar>المنتجات</span><span data-en>Products</span></a></li>
+      <li><a href="/academy/"><span data-ar>الأكاديمية</span><span data-en>Academy</span></a></li>
+      <li><a href="/about/"><span data-ar>من نحن</span><span data-en>About</span></a></li>
+      <li><a href="/careers/"><span data-ar>الوظائف</span><span data-en>Careers</span></a></li>
+      <li><a href="/coverage/"><span data-ar>التغطية والخدمة</span><span data-en>Coverage</span></a></li>
+      <li><a href="/trust/"><span data-ar>مركز الثقة</span><span data-en>Trust centre</span></a></li>
+      <li><a href="/contact/"><span data-ar>تواصل</span><span data-en>Contact</span></a></li></ul></div>
+    <div><h5><span data-ar>المصادر</span><span data-en>Resources</span></h5><ul>
+      <li><a href="/resources/"><span data-ar>مكتبة المصادر</span><span data-en>Library</span></a></li>
+      <li><a href="/glossary/"><span data-ar>مسرد المصطلحات</span><span data-en>Glossary</span></a></li>
+      <li><a href="/news/"><span data-ar>مقالات</span><span data-en>Articles</span></a></li>
+      <li><a href="/faq/"><span data-ar>الأسئلة الشائعة</span><span data-en>FAQ</span></a></li>
+      <li><a href="/verify/"><span data-ar>التحقّق من شهادة</span><span data-en>Verify a certificate</span></a></li>
+      <li><a href="https://apps.apple.com/app/id6793185713" target="_blank" rel="noopener"><span data-ar>التطبيق على آب ستور</span><span data-en>App on the App Store</span></a></li>
+      <li><a href="https://play.google.com/store/apps/details?id=com.poctify.labsyria" target="_blank" rel="noopener"><span data-ar>التطبيق على جوجل بلاي</span><span data-en>App on Google Play</span></a></li></ul></div>
+    <div><h5><span data-ar>للمصنّعين</span><span data-en>For Manufacturers</span></h5><ul>
+      <li><a href="/distributors/"><span data-ar>كن شريكنا</span><span data-en>Partner with us</span></a></li>
+      <li><a href="mailto:partners@labsyria.com">partners@labsyria.com</a></li></ul></div>
+  </div>
+  <div class="fbar">
+    <div><span data-ar>لاب سيريا تُدار بالشراكة مع <a href="https://poctify.com" target="_blank" rel="noopener" style="color:#CFE3E3;text-decoration:underline"><b>POCTIFY LTD</b></a> (المملكة المتحدة، رقم الشركة ١٦٣٤٠٢٣٥). جميع الحقوق محفوظة © ٢٠٢٦ ·</span><span data-en>LabSyria operates in partnership with <a href="https://poctify.com" target="_blank" rel="noopener" style="color:#CFE3E3;text-decoration:underline"><b>POCTIFY LTD</b></a> (United Kingdom, Company No. 16340235). All rights reserved © 2026 ·</span> <a href="/privacy/"><span data-ar>الخصوصية</span><span data-en>Privacy</span></a></div>
+    <div class="socials">
+      <a href="https://www.facebook.com/profile.php?id=61592507400602" target="_blank" rel="noopener" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a>
+      <a href="https://www.instagram.com/labsyria/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+      <a href="#" aria-label="LinkedIn"><svg><use href="#i-in"/></svg></a>
+      <a href="https://wa.me/963958736235" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
+    </div>
+  </div>
+</div></footer>
+<script>
+const html=document.documentElement;
+const setPh=()=>{const ar=html.lang==='ar';document.querySelectorAll('[data-ph-ar]').forEach(el=>{el.placeholder=ar?el.getAttribute('data-ph-ar'):el.getAttribute('data-ph-en')});document.querySelectorAll('option[data-oar]').forEach(o=>{o.textContent=ar?o.getAttribute('data-oar'):o.getAttribute('data-oen')});};
+const applyLang=l=>{const en=l==='en';html.lang=en?'en':'ar';html.dir=en?'ltr':'rtl';setPh();};
+const q=(new URLSearchParams(location.search).get('lang')||'').toLowerCase();
+const saveLang=l=>{try{localStorage.setItem('labsyria_lang',l)}catch(e){}};
+const readLang=()=>{try{return localStorage.getItem('labsyria_lang')||''}catch(e){return''}};
+if(q==='en'||q==='ar'){applyLang(q);saveLang(q);const u=new URL(location);u.searchParams.delete('lang');history.replaceState(null,'',u);}else{const sv=readLang();if(sv==='en'||sv==='ar')applyLang(sv);}
+const syncLang=()=>{const sv=readLang();if((sv==='en'||sv==='ar')&&sv!==html.lang)applyLang(sv);};
+addEventListener('storage',e=>{if(e.key==='labsyria_lang')syncLang();});
+addEventListener('pageshow',e=>{if(e.persisted)syncLang();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncLang();});
+document.getElementById('langBtn').addEventListener('click',()=>{const to=html.lang==='ar'?'en':'ar';applyLang(to);saveLang(to);});
+setPh();
+const dr=document.getElementById('drawer');
+document.getElementById('menuBtn').addEventListener('click',()=>dr.classList.add('open'));
+document.getElementById('drawerX').addEventListener('click',()=>dr.classList.remove('open'));
+dr.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>dr.classList.remove('open')));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+/* condensed header shadow after scroll */
+(function(){var h=document.querySelector('header.site');if(!h)return;var on=false;
+ addEventListener('scroll',function(){var s=scrollY>8;if(s!==on){on=s;h.classList.toggle('scrolled',s)}},{passive:true});})();
+/* count-up stats when they enter the viewport */
+(function(){var els=document.querySelectorAll('[data-count]');if(!els.length)return;
+ var ease=function(t){return 1-Math.pow(1-t,3)};
+ var run=function(el){var to=parseFloat(el.getAttribute('data-count')),sfx=el.getAttribute('data-suffix')||'',t0=null;
+  var step=function(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/1400,1);el.textContent=Math.round(to*ease(p))+sfx;if(p<1)requestAnimationFrame(step);};
+  requestAnimationFrame(step);};
+ var co=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){run(e.target);co.unobserve(e.target)}})},{threshold:.5});
+ els.forEach(function(el){co.observe(el)});})();
+/* carousels: dots, arrows, gentle autoplay that stops on any interaction or reduced motion */
+(function(){document.querySelectorAll('[data-carousel]').forEach(function(c){
+ var tr=c.querySelector('.lcar-track'),sl=[].slice.call(c.querySelectorAll('.lcar-slide')),dots=c.querySelector('[data-car-dots]'),cur=0,timer=0,stop=false;
+ if(!tr||!sl.length)return;
+ sl.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',(i+1)+' / '+sl.length);
+  b.addEventListener('click',function(){halt();go(i);});dots.appendChild(b);});
+ function mark(i){cur=i;[].forEach.call(dots.children,function(d,k){if(k===i)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current');});}
+ function go(i){i=(i+sl.length)%sl.length;var r=sl[i].getBoundingClientRect(),t=tr.getBoundingClientRect();tr.scrollBy({left:(r.left+r.width/2)-(t.left+t.width/2),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});mark(i);}
+ function halt(){stop=true;clearInterval(timer);}
+ c.querySelector('[data-car-prev]').addEventListener('click',function(){halt();go(cur-1);});
+ c.querySelector('[data-car-next]').addEventListener('click',function(){halt();go(cur+1);});
+ tr.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();halt();var f=e.key==='ArrowRight'?1:-1;if(getComputedStyle(c).direction==='rtl')f=-f;go(cur+f);}});
+ ['pointerdown','touchstart','wheel'].forEach(function(ev){tr.addEventListener(ev,halt,{passive:true});});
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>.6)mark(sl.indexOf(e.target));});},{root:tr,threshold:[.6]});sl.forEach(function(s){io.observe(s);});}
+ mark(0);
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  var hov=false;c.addEventListener('mouseenter',function(){hov=true;});c.addEventListener('mouseleave',function(){hov=false;});
+  c.addEventListener('focusin',function(){hov=true;});c.addEventListener('focusout',function(){hov=false;});
+  var vis=false;if('IntersectionObserver' in window){new IntersectionObserver(function(es){vis=es[0].isIntersecting;},{threshold:.4}).observe(c);}
+  timer=setInterval(function(){if(!stop&&!hov&&vis&&!document.hidden)go(cur+1);},6500);}
+});})();
+/* lead capture: forms with [data-lead-form] email to LabSyria via FormSubmit + local backup.
+   kind=newsletter (name, whatsapp/email, city, lab, role, consent) or kind=contact. */
+(function(){var EP="https://formsubmit.co/ajax/67e43928aca5f6238eaa9d3342ea4eef";
+ var utm='';try{utm=(new URLSearchParams(location.search).get('utm_source')||'').slice(0,80);}catch(e){}
+ function okEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);}
+ function digits(v){var o='';for(var i=0;i<v.length;i++){var c=v.charCodeAt(i);if(c>=0x660&&c<=0x669)o+=String(c-0x660);else if(c>=0x6F0&&c<=0x6F9)o+=String(c-0x6F0);else o+=v.charAt(i);}return o;}
+ function normWa(v){var d=digits(v||'').replace(/[\s().\/-]/g,'');if(/^00[1-9]/.test(d))d='+'+d.slice(2);if(/^09[0-9]{8}$/.test(d))d='+963'+d.slice(1);return d;}
+ function okWa(d){return /^\+?[0-9]{8,15}$/.test(d);}
+ function local(o){try{var a=JSON.parse(localStorage.getItem('labsyria_leads')||'[]');a.push(o);localStorage.setItem('labsyria_leads',JSON.stringify(a.slice(-50)));}catch(e){}}
+ function el(f,n){return f.querySelector('[name="'+n+'"]');}
+ function fv(f,n){var x=el(f,n);return x?(x.value||'').trim():'';}
+ function say(f,ar,en,bad){var m=f.querySelector('[data-lead-msg]');if(m){m.textContent=html.lang!=='en'?ar:en;m.classList.toggle('bad',!!bad);}}
+ function bad(f,n){var x=el(f,n);if(x){x.setAttribute('aria-invalid','true');}return x;}
+ function openMore(f){var b=f.querySelector('[data-nl-more]');if(b&&b.getAttribute('aria-expanded')!=='true')b.click();}
+ /* 9 Nov 2026: visitors outside Syria (e.g. Iraq) could not say where they are. Relabel the option and
+    show a country box when it is chosen; the country is folded into the city value on submit. */
+ document.querySelectorAll('select[name="city"]').forEach(function(s){
+  var o=s.querySelector('option[value="Outside Syria"]');if(!o)return;
+  o.setAttribute('data-oar','خارج سوريا (العراق، لبنان، الأردن…)');o.setAttribute('data-oen','Outside Syria (Iraq, Lebanon, Jordan…)');
+  o.textContent=html.lang!=='en'?o.getAttribute('data-oar'):o.getAttribute('data-oen');
+  var c=document.createElement('input');c.type='text';c.name='country';c.maxLength=60;c.hidden=true;c.autocomplete='country-name';
+  c.placeholder=html.lang!=='en'?'اكتب اسم الدولة، مثل العراق':'Type your country, e.g. Iraq';c.style.marginTop='8px';
+  s.parentNode.insertBefore(c,s.nextSibling);
+  s.addEventListener('change',function(){c.hidden=s.value!=='Outside Syria';if(!c.hidden)c.focus();});});
+ document.querySelectorAll('[data-nl-more]').forEach(function(b){b.addEventListener('click',function(){
+  var p=document.getElementById(b.getAttribute('aria-controls'));var o=b.getAttribute('aria-expanded')==='true';
+  b.setAttribute('aria-expanded',o?'false':'true');if(p)p.hidden=o;
+  if(b.classList.contains('nl-open')&&p){b.hidden=true;var i=p.querySelector('input');if(i)i.focus();}});});
+ document.querySelectorAll('[data-lead-form]').forEach(function(f){
+  f.addEventListener('input',function(e){if(e.target&&e.target.removeAttribute)e.target.removeAttribute('aria-invalid');});
+  f.addEventListener('submit',function(e){e.preventDefault();if(f.getAttribute('data-busy'))return;
+  var kind=f.getAttribute('data-lead-kind')||'contact',nl=kind==='newsletter';
+  f.querySelectorAll('[aria-invalid]').forEach(function(x){x.removeAttribute('aria-invalid');});
+  var name=fv(f,'name'),waRaw=fv(f,'whatsapp'),wa=waRaw?normWa(waRaw):'',email=fv(f,'email'),city=fv(f,'city'),lab=fv(f,'lab'),role=fv(f,'role'),message=fv(f,'message');
+  if(city==='Outside Syria'&&fv(f,'country'))city='Outside Syria: '+fv(f,'country').slice(0,60);
+  var cons=el(f,'consent'),x;
+  if(!name){x=bad(f,'name');say(f,'الرجاء كتابة اسمك.','Please enter your name.',1);if(x)x.focus();return;}
+  if(kind==='lims'&&!wa){x=bad(f,'whatsapp');say(f,'الرجاء كتابة رقم واتساب لنرسل لك عرض السعر عليه.','Please enter a WhatsApp number so we can send you the quote.',1);if(x)x.focus();return;}
+  if(!wa&&!email){bad(f,'whatsapp');bad(f,'email');openMore(f);say(f,'أدخل رقم واتساب أو بريداً إلكترونياً، أحدهما على الأقل، لنتمكّن من التواصل معك.','Please enter a WhatsApp number or an email address (at least one) so we can reach you.',1);x=el(f,'whatsapp');if(x)x.focus();return;}
+  if(wa&&!okWa(wa)){x=bad(f,'whatsapp');say(f,'رقم واتساب غير صحيح. اكتبه مع رمز الدولة، مثل ‎+963 9xx xxx xxx، أو بصيغة 09 المحلية.','That WhatsApp number does not look right. Include the country code, for example +963 9xx xxx xxx, or use the local 09 format.',1);if(x)x.focus();return;}
+  if(email&&!okEmail(email)){openMore(f);x=bad(f,'email');say(f,'الرجاء إدخال بريد إلكتروني صحيح.','Please enter a valid email address.',1);if(x)x.focus();return;}
+  if(nl&&!city){x=bad(f,'city');say(f,'الرجاء اختيار المحافظة أو «خارج سوريا».','Please choose your governorate, or Outside Syria.',1);if(x)x.focus();return;}
+  if(cons&&!cons.checked){cons.setAttribute('aria-invalid','true');say(f,'الرجاء الموافقة على تلقّي النشرة للمتابعة.','Please tick the consent box to continue.',1);cons.focus();return;}
+  var place=f.getAttribute('data-lead-place')||kind,path=location.pathname;
+  var xs={};f.querySelectorAll('[data-x]').forEach(function(x){var v=(x.value||'').trim();if(v)xs[x.name]=v.slice(0,x.name==='analysers'?600:300);});
+  if(kind==='lims'&&!xs.analysers){x=bad(f,'analysers');say(f,'اكتب أجهزة التحليل في مختبرك، ولو بالاسم التقريبي.','Please list the analysers in your laboratory, even roughly.',1);if(x)x.focus();return;}
+  if(kind==='service'&&!xs.service){x=bad(f,'service');say(f,'الرجاء اختيار نوع الخدمة.','Please choose the service you need.',1);if(x)x.focus();return;}
+  var lbl={lims:'LabSyria LAB SYSTEM',quote:'LabSyria QUOTE',service:'LabSyria SERVICE',partner:'LabSyria PARTNER',request:'LabSyria REQUEST'}[kind],tag=kind==='request'?(xs.item||'').slice(0,60):kind==='lims'?(xs.analysers||'').slice(0,60):(xs.category||xs.service||xs.company||'');
+  if(kind==='request'&&!xs.item){x=bad(f,'item');say(f,'اكتب اسم المنتج أو التحليل الذي تبحث عنه.','Please write the product or test you are looking for.',1);if(x)x.focus();return;}
+  if(kind==='partner'&&!xs.company){x=bad(f,'company');say(f,'الرجاء كتابة اسم الشركة.','Please enter your company name.',1);if(x)x.focus();return;}
+  var body={_subject:nl?('LabSyria newsletter: '+name+' ('+city+')'):lbl?(lbl+(tag?' ['+tag+']':'')+': '+name+(city?' ('+city+')':'')):('LabSyria contact: '+name+(city?' ('+city+')':'')),_template:'table',_captcha:'false',
+   name:name,whatsapp:wa,city:city,lab:lab,source:path,form:place,utm_source:utm};
+  if(email)body.email=email;
+  for(var k in xs)body[k]=xs[k];
+  if(email&&(kind==='request'||kind==='quote'))body._autoresponse='شكراً لك، وصلنا طلبك إلى لاب سيريا. إن كان المطلوب متاحاً لدينا الآن نعود إليك خلال يوم عمل واحد، وإن لم يكن يبقى طلبك على قائمة التوسّع في مطلع 2027 ونتواصل معك حين يتوفر. Thank you, LabSyria has your request. If it is available now we reply within one working day; if not, it stays on our list for the wider range in early 2027 and we contact you when it arrives.';
+  if(nl){body.role=role;body.consent='yes';}else{body.message=message;}
+  local({kind:kind,name:name,whatsapp:wa,email:email,city:city,lab:lab,role:role,message:message,x:xs,source:path,form:place,t:(new Date()).toISOString()});
+  f.setAttribute('data-busy','1');var btn=f.querySelector('[type=submit]');if(btn)btn.disabled=true;
+  say(f,'جارٍ الإرسال…','Sending…');
+  fetch(EP,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)})
+  .then(function(r){return r.json().catch(function(){return {};}).then(function(j){return r.ok&&String(j.success)!=='false';});})
+  .catch(function(){return false;})
+  .then(function(good){f.removeAttribute('data-busy');if(btn)btn.disabled=false;
+   if(!good){say(f,'تعذّر الإرسال الآن. حاول مرة أخرى بعد قليل، أو راسلنا على واتساب.','We could not send this right now. Please try again shortly, or message us on WhatsApp.',1);return;}
+   try{if(window.lsLead)lsLead(kind);}catch(e){}
+   if(nl){try{localStorage.setItem('labsyria_nl','1');}catch(e){}}
+   f.reset();say(f,'','');
+   var w=f.closest('[data-lead-wrap]'),d=w&&w.querySelector('[data-lead-done]');
+   if(d){f.hidden=true;var p=f.parentNode;if(p&&p.id==='nls-body')p.hidden=true;d.hidden=false;try{d.focus({preventScroll:true});}catch(e){d.focus();}}
+   else say(f,'تم الإرسال بنجاح. شكراً لك.','Sent successfully. Thank you.');
+  });
+ });});
+})();
+/* newsletter slide-in: article pages only, once per visitor, after 45 s or 60% scroll */
+(function(){var s=document.querySelector('[data-nl-slide]');if(!s||/^\/contact/.test(location.pathname))return;
+ var K='labsyria_nl_slide';
+ try{if(localStorage.getItem(K)||localStorage.getItem('labsyria_nl'))return;}catch(e){}
+ var shown=false,t=0;
+ function busy(){var a=document.activeElement;return !!(a&&a.closest&&a.closest('[data-lead-form]'));}
+ function show(){if(shown||busy())return;shown=true;clearTimeout(t);removeEventListener('scroll',onS);
+  try{localStorage.setItem(K,String(Date.now()));}catch(e){}
+  s.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){s.classList.add('on');});});}
+ function hide(){s.classList.remove('on');setTimeout(function(){s.hidden=true;},350);}
+ function onS(){var h=document.documentElement,max=h.scrollHeight-h.clientHeight;if(max>0&&h.scrollTop/max>=0.6)show();}
+ t=setTimeout(show,45000);addEventListener('scroll',onS,{passive:true});
+ s.querySelector('[data-nl-close]').addEventListener('click',hide);
+ s.addEventListener('keydown',function(e){if(e.key==='Escape')hide();});
+})();
+</script>
+</body></html>
